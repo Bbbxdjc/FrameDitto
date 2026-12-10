@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FrameDitto · Live Comparison</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.js?v=2"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <div>
+        <p class="wordmark">FRAMEDITTO</p>
+        <h1 id="live-title">Live Lip Sync</h1>
+      </div>
+      <span id="connection" class="status" role="status">Checking GPU availability…</span>
+    </header>
+
+    <section id="stage" aria-label="Side-by-side video">
+      <div class="views">
+        <figure>
+          <figcaption><strong>C0<span class="standalone-only"> baseline</span></strong><span>Browser</span></figcaption>
+          <div class="picture">
+            <canvas id="c0" width="640" height="640" aria-label="C0 animation"></canvas>
+          </div>
+        </figure>
+        <figure>
+          <figcaption>
+            <select id="model" aria-label="GPU model" disabled><option>Frame80 + GRU</option></select>
+            <span>GPU server</span>
+          </figcaption>
+          <div class="picture">
+            <canvas id="ditto" width="640" height="640" aria-label="Ditto animation"></canvas>
+            <img id="ditto-image" width="640" height="640" alt="Ditto animation" hidden>
+          </div>
+        </figure>
+      </div>
+      <div class="readout">
+        <span id="timing">Waiting for live video</span>
+        <div class="actions">
+          <button id="sync" type="button" aria-pressed="false">Sync both views</button>
+          <button id="fullscreen" type="button">Fullscreen</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="controls" aria-label="Demo controls">
+      <div class="actions">
+        <button id="start" class="primary" type="button" disabled>Start Microphone</button>
+        <button id="stop" type="button" disabled>Stop</button>
+        <button id="choose" type="button">Upload Photo</button>
+        <button id="sample" type="button">Use Example</button>
+        <input id="file" type="file" accept="image/*" hidden>
+      </div>
+      <label class="sensitivity" for="gain">C0 sensitivity <input id="gain" type="range" min="-18" max="18" value="0"> <output id="gain-value" for="gain">0 dB</output></label>
+      <div class="actions">
+        <label class="sensitivity"><input id="monitor" type="checkbox"> Monitor microphone</label>
+        <label class="sensitivity" for="monitor-volume">Monitor volume <input id="monitor-volume" type="range" min="0" max="100" value="35" disabled></label>
+      </div>
+      <p id="instruction">Loading portrait…</p>
+    </section>
+    <details id="latency" hidden>
+      <summary>Streaming Latency</summary>
+      <p class="latency-status">Start the microphone to measure latency.</p>
+      <table>
+        <thead><tr><th scope="col">Stage</th><th scope="col">P50 (ms)</th><th scope="col">P95 (ms)</th></tr></thead>
+        <tbody>
+          <tr data-series="capture"><th scope="row">AudioWorklet input to browser send</th><td>—</td><td>—</td></tr>
+          <tr data-series="upload"><th scope="row">Browser send to GPU receive</th><td>—</td><td>—</td></tr>
+          <tr data-series="context"><th scope="row">GPU audio-window buffering</th><td>—</td><td>—</td></tr>
+          <tr data-series="hubert"><th scope="row">HuBERT audio features</th><td>—</td><td>—</td></tr>
+          <tr data-series="render"><th scope="row">MotionDiT, GRU, and rendering</th><td>—</td><td>—</td></tr>
+          <tr data-series="encode"><th scope="row">JPEG encoding</th><td>—</td><td>—</td></tr>
+          <tr data-series="queue"><th scope="row">Encode completion to server send</th><td>—</td><td>—</td></tr>
+          <tr data-series="download"><th scope="row">Server send to browser receive</th><td>—</td><td>—</td></tr>
+          <tr data-series="paint"><th scope="row">Browser receive to canvas submission</th><td>—</td><td>—</td></tr>
+          <tr class="latency-total" data-series="total"><th scope="row">AudioWorklet input to canvas submission</th><td>—</td><td>—</td></tr>
+        </tbody>
+      </table>
+      <p>Uses up to 750 frames after a 3-second warm-up. Audio timestamps use the browser clock. Network times are estimated from WebSocket round trips. Microphone hardware and screen scanout require separate measurements.</p>
+    </details>
+    <output id="error" role="alert" hidden></output>
+  </main>
+</body>
+</html>

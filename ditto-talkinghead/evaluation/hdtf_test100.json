@@ -1,0 +1,809 @@
+{
+  "dataset": "FrameDitto HDTF test subset (100 clips)",
+  "source_revision": "6f9ed465f761b8378c690be4f86f090634281584",
+  "source_split": "test.txt",
+  "seed": 302,
+  "clips": [
+    {
+      "id": "WRA_AnnWagner_000_1944_2024",
+      "speaker": "annwagner",
+      "start_frame": 1944,
+      "end_frame_inclusive": 2024,
+      "fps": 25,
+      "video": "clips/WRA_AnnWagner_000_1944_2024.mp4"
+    },
+    {
+      "id": "WRA_MitchDaniels1_000_324_404",
+      "speaker": "mitchdaniels",
+      "start_frame": 324,
+      "end_frame_inclusive": 404,
+      "fps": 25,
+      "video": "clips/WRA_MitchDaniels1_000_324_404.mp4"
+    },
+    {
+      "id": "WDA_HakeemJeffries_000_1296_1376",
+      "speaker": "hakeemjeffries",
+      "start_frame": 1296,
+      "end_frame_inclusive": 1376,
+      "fps": 25,
+      "video": "clips/WDA_HakeemJeffries_000_1296_1376.mp4"
+    },
+    {
+      "id": "WRA_CathyMcMorrisRodgers1_001_1215_1295",
+      "speaker": "cathymcmorrisrodgers",
+      "start_frame": 1215,
+      "end_frame_inclusive": 1295,
+      "fps": 25,
+      "video": "clips/WRA_CathyMcMorrisRodgers1_001_1215_1295.mp4"
+    },
+    {
+      "id": "WDA_JonTester1_000_5184_5264",
+      "speaker": "jontester",
+      "start_frame": 5184,
+      "end_frame_inclusive": 5264,
+      "fps": 25,
+      "video": "clips/WDA_JonTester1_000_5184_5264.mp4"
+    },
+    {
+      "id": "WRA_RandPaul2_001_567_647",
+      "speaker": "randpaul",
+      "start_frame": 567,
+      "end_frame_inclusive": 647,
+      "fps": 25,
+      "video": "clips/WRA_RandPaul2_001_567_647.mp4"
+    },
+    {
+      "id": "WDA_KirstenGillibrand_000_7452_7532",
+      "speaker": "kirstengillibrand",
+      "start_frame": 7452,
+      "end_frame_inclusive": 7532,
+      "fps": 25,
+      "video": "clips/WDA_KirstenGillibrand_000_7452_7532.mp4"
+    },
+    {
+      "id": "WDA_DanKildee_000_891_971",
+      "speaker": "dankildee",
+      "start_frame": 891,
+      "end_frame_inclusive": 971,
+      "fps": 25,
+      "video": "clips/WDA_DanKildee_000_891_971.mp4"
+    },
+    {
+      "id": "WDA_NancyPelosi0_000_1944_2024",
+      "speaker": "nancypelosi",
+      "start_frame": 1944,
+      "end_frame_inclusive": 2024,
+      "fps": 25,
+      "video": "clips/WDA_NancyPelosi0_000_1944_2024.mp4"
+    },
+    {
+      "id": "WDA_LaurenUnderwood_000_9072_9152",
+      "speaker": "laurenunderwood",
+      "start_frame": 9072,
+      "end_frame_inclusive": 9152,
+      "fps": 25,
+      "video": "clips/WDA_LaurenUnderwood_000_9072_9152.mp4"
+    },
+    {
+      "id": "WRA_CoryGardner0_000_4212_4292",
+      "speaker": "corygardner",
+      "start_frame": 4212,
+      "end_frame_inclusive": 4292,
+      "fps": 25,
+      "video": "clips/WRA_CoryGardner0_000_4212_4292.mp4"
+    },
+    {
+      "id": "WDA_BenCardin1_000_5589_5669",
+      "speaker": "bencardin",
+      "start_frame": 5589,
+      "end_frame_inclusive": 5669,
+      "fps": 25,
+      "video": "clips/WDA_BenCardin1_000_5589_5669.mp4"
+    },
+    {
+      "id": "WRA_RogerWicker1_001_4698_4778",
+      "speaker": "rogerwicker",
+      "start_frame": 4698,
+      "end_frame_inclusive": 4778,
+      "fps": 25,
+      "video": "clips/WRA_RogerWicker1_001_4698_4778.mp4"
+    },
+    {
+      "id": "WRA_MikeCrapo_000_810_890",
+      "speaker": "mikecrapo",
+      "start_frame": 810,
+      "end_frame_inclusive": 890,
+      "fps": 25,
+      "video": "clips/WRA_MikeCrapo_000_810_890.mp4"
+    },
+    {
+      "id": "WRA_LynnJenkins_001_0_80",
+      "speaker": "lynnjenkins",
+      "start_frame": 0,
+      "end_frame_inclusive": 80,
+      "fps": 25,
+      "video": "clips/WRA_LynnJenkins_001_0_80.mp4"
+    },
+    {
+      "id": "WDA_LisaBluntRochester_000_2754_2834",
+      "speaker": "lisabluntrochester",
+      "start_frame": 2754,
+      "end_frame_inclusive": 2834,
+      "fps": 25,
+      "video": "clips/WDA_LisaBluntRochester_000_2754_2834.mp4"
+    },
+    {
+      "id": "WRA_DavidVitter_000_2754_2834",
+      "speaker": "davidvitter",
+      "start_frame": 2754,
+      "end_frame_inclusive": 2834,
+      "fps": 25,
+      "video": "clips/WRA_DavidVitter_000_2754_2834.mp4"
+    },
+    {
+      "id": "WRA_JimInhofe_000_2754_2834",
+      "speaker": "jiminhofe",
+      "start_frame": 2754,
+      "end_frame_inclusive": 2834,
+      "fps": 25,
+      "video": "clips/WRA_JimInhofe_000_2754_2834.mp4"
+    },
+    {
+      "id": "WDA_BernieSanders_000_243_323",
+      "speaker": "berniesanders",
+      "start_frame": 243,
+      "end_frame_inclusive": 323,
+      "fps": 25,
+      "video": "clips/WDA_BernieSanders_000_243_323.mp4"
+    },
+    {
+      "id": "WDA_EmanuelCleaver_000_81_161",
+      "speaker": "emanuelcleaver",
+      "start_frame": 81,
+      "end_frame_inclusive": 161,
+      "fps": 25,
+      "video": "clips/WDA_EmanuelCleaver_000_81_161.mp4"
+    },
+    {
+      "id": "WDA_JohnYarmuth_000_5346_5426",
+      "speaker": "johnyarmuth",
+      "start_frame": 5346,
+      "end_frame_inclusive": 5426,
+      "fps": 25,
+      "video": "clips/WDA_JohnYarmuth_000_5346_5426.mp4"
+    },
+    {
+      "id": "WDA_RaulRuiz_000_4941_5021",
+      "speaker": "raulruiz",
+      "start_frame": 4941,
+      "end_frame_inclusive": 5021,
+      "fps": 25,
+      "video": "clips/WDA_RaulRuiz_000_4941_5021.mp4"
+    },
+    {
+      "id": "WRA_ChuckGrassley_000_1701_1781",
+      "speaker": "chuckgrassley",
+      "start_frame": 1701,
+      "end_frame_inclusive": 1781,
+      "fps": 25,
+      "video": "clips/WRA_ChuckGrassley_000_1701_1781.mp4"
+    },
+    {
+      "id": "WRA_JeffFlake_000_6399_6479",
+      "speaker": "jeffflake",
+      "start_frame": 6399,
+      "end_frame_inclusive": 6479,
+      "fps": 25,
+      "video": "clips/WRA_JeffFlake_000_6399_6479.mp4"
+    },
+    {
+      "id": "WDA_TimWalz_000_3402_3482",
+      "speaker": "timwalz",
+      "start_frame": 3402,
+      "end_frame_inclusive": 3482,
+      "fps": 25,
+      "video": "clips/WDA_TimWalz_000_3402_3482.mp4"
+    },
+    {
+      "id": "WDA_NitaLowey_000_1620_1700",
+      "speaker": "nitalowey",
+      "start_frame": 1620,
+      "end_frame_inclusive": 1700,
+      "fps": 25,
+      "video": "clips/WDA_NitaLowey_000_1620_1700.mp4"
+    },
+    {
+      "id": "WDA_CatherineCortezMasto_000_1701_1781",
+      "speaker": "catherinecortezmasto",
+      "start_frame": 1701,
+      "end_frame_inclusive": 1781,
+      "fps": 25,
+      "video": "clips/WDA_CatherineCortezMasto_000_1701_1781.mp4"
+    },
+    {
+      "id": "WRA_AdamKinzinger1_000_1134_1214",
+      "speaker": "adamkinzinger",
+      "start_frame": 1134,
+      "end_frame_inclusive": 1214,
+      "fps": 25,
+      "video": "clips/WRA_AdamKinzinger1_000_1134_1214.mp4"
+    },
+    {
+      "id": "WDA_ChuckSchumer0_000_1377_1457",
+      "speaker": "chuckschumer",
+      "start_frame": 1377,
+      "end_frame_inclusive": 1457,
+      "fps": 25,
+      "video": "clips/WDA_ChuckSchumer0_000_1377_1457.mp4"
+    },
+    {
+      "id": "WDA_JimmyGomez_000_3807_3887",
+      "speaker": "jimmygomez",
+      "start_frame": 3807,
+      "end_frame_inclusive": 3887,
+      "fps": 25,
+      "video": "clips/WDA_JimmyGomez_000_3807_3887.mp4"
+    },
+    {
+      "id": "WDA_BarackObama_001_162_242",
+      "speaker": "barackobama",
+      "start_frame": 162,
+      "end_frame_inclusive": 242,
+      "fps": 25,
+      "video": "clips/WDA_BarackObama_001_162_242.mp4"
+    },
+    {
+      "id": "WDA_MattCartwright_000_3321_3401",
+      "speaker": "mattcartwright",
+      "start_frame": 3321,
+      "end_frame_inclusive": 3401,
+      "fps": 25,
+      "video": "clips/WDA_MattCartwright_000_3321_3401.mp4"
+    },
+    {
+      "id": "WDA_ChrisMurphy1_000_4617_4697",
+      "speaker": "chrismurphy",
+      "start_frame": 4617,
+      "end_frame_inclusive": 4697,
+      "fps": 25,
+      "video": "clips/WDA_ChrisMurphy1_000_4617_4697.mp4"
+    },
+    {
+      "id": "WDA_JoeCrowley1_000_972_1052",
+      "speaker": "joecrowley",
+      "start_frame": 972,
+      "end_frame_inclusive": 1052,
+      "fps": 25,
+      "video": "clips/WDA_JoeCrowley1_000_972_1052.mp4"
+    },
+    {
+      "id": "WDA_AnnieKuster_000_2430_2510",
+      "speaker": "anniekuster",
+      "start_frame": 2430,
+      "end_frame_inclusive": 2510,
+      "fps": 25,
+      "video": "clips/WDA_AnnieKuster_000_2430_2510.mp4"
+    },
+    {
+      "id": "WDA_DianaDeGette0_000_1863_1943",
+      "speaker": "dianadegette",
+      "start_frame": 1863,
+      "end_frame_inclusive": 1943,
+      "fps": 25,
+      "video": "clips/WDA_DianaDeGette0_000_1863_1943.mp4"
+    },
+    {
+      "id": "WRA_MikeEnzi_000_7533_7613",
+      "speaker": "mikeenzi",
+      "start_frame": 7533,
+      "end_frame_inclusive": 7613,
+      "fps": 25,
+      "video": "clips/WRA_MikeEnzi_000_7533_7613.mp4"
+    },
+    {
+      "id": "WDA_TedDeutch_000_3483_3563",
+      "speaker": "teddeutch",
+      "start_frame": 3483,
+      "end_frame_inclusive": 3563,
+      "fps": 25,
+      "video": "clips/WDA_TedDeutch_000_3483_3563.mp4"
+    },
+    {
+      "id": "WRA_PeterRoskam1_000_324_404",
+      "speaker": "peterroskam",
+      "start_frame": 324,
+      "end_frame_inclusive": 404,
+      "fps": 25,
+      "video": "clips/WRA_PeterRoskam1_000_324_404.mp4"
+    },
+    {
+      "id": "WDA_SeanCasten_000_972_1052",
+      "speaker": "seancasten",
+      "start_frame": 972,
+      "end_frame_inclusive": 1052,
+      "fps": 25,
+      "video": "clips/WDA_SeanCasten_000_972_1052.mp4"
+    },
+    {
+      "id": "WDA_TomCarper_000_729_809",
+      "speaker": "tomcarper",
+      "start_frame": 729,
+      "end_frame_inclusive": 809,
+      "fps": 25,
+      "video": "clips/WDA_TomCarper_000_729_809.mp4"
+    },
+    {
+      "id": "WRA_DebFischer2_000_3888_3968",
+      "speaker": "debfischer",
+      "start_frame": 3888,
+      "end_frame_inclusive": 3968,
+      "fps": 25,
+      "video": "clips/WRA_DebFischer2_000_3888_3968.mp4"
+    },
+    {
+      "id": "WDA_KathyCastor1_000_162_242",
+      "speaker": "kathycastor",
+      "start_frame": 162,
+      "end_frame_inclusive": 242,
+      "fps": 25,
+      "video": "clips/WDA_KathyCastor1_000_162_242.mp4"
+    },
+    {
+      "id": "WDA_SheldonWhitehouse0_000_2754_2834",
+      "speaker": "sheldonwhitehouse",
+      "start_frame": 2754,
+      "end_frame_inclusive": 2834,
+      "fps": 25,
+      "video": "clips/WDA_SheldonWhitehouse0_000_2754_2834.mp4"
+    },
+    {
+      "id": "WDA_DebbieDingell0_000_729_809",
+      "speaker": "debbiedingell",
+      "start_frame": 729,
+      "end_frame_inclusive": 809,
+      "fps": 25,
+      "video": "clips/WDA_DebbieDingell0_000_729_809.mp4"
+    },
+    {
+      "id": "WDA_DebHaaland_000_5103_5183",
+      "speaker": "debhaaland",
+      "start_frame": 5103,
+      "end_frame_inclusive": 5183,
+      "fps": 25,
+      "video": "clips/WDA_DebHaaland_000_5103_5183.mp4"
+    },
+    {
+      "id": "WDA_MarciaFudge_000_3564_3644",
+      "speaker": "marciafudge",
+      "start_frame": 3564,
+      "end_frame_inclusive": 3644,
+      "fps": 25,
+      "video": "clips/WDA_MarciaFudge_000_3564_3644.mp4"
+    },
+    {
+      "id": "WRA_BobCorker_000_567_647",
+      "speaker": "bobcorker",
+      "start_frame": 567,
+      "end_frame_inclusive": 647,
+      "fps": 25,
+      "video": "clips/WRA_BobCorker_000_567_647.mp4"
+    },
+    {
+      "id": "WDA_ByronDorgan1_000_2268_2348",
+      "speaker": "byrondorgan",
+      "start_frame": 2268,
+      "end_frame_inclusive": 2348,
+      "fps": 25,
+      "video": "clips/WDA_ByronDorgan1_000_2268_2348.mp4"
+    },
+    {
+      "id": "WRA_KellyAyotte_000_2997_3077",
+      "speaker": "kellyayotte",
+      "start_frame": 2997,
+      "end_frame_inclusive": 3077,
+      "fps": 25,
+      "video": "clips/WRA_KellyAyotte_000_2997_3077.mp4"
+    },
+    {
+      "id": "WDA_AmyKlobuchar0_000_81_161",
+      "speaker": "amyklobuchar",
+      "start_frame": 81,
+      "end_frame_inclusive": 161,
+      "fps": 25,
+      "video": "clips/WDA_AmyKlobuchar0_000_81_161.mp4"
+    },
+    {
+      "id": "WDA_ScottPeters0_000_2754_2834",
+      "speaker": "scottpeters",
+      "start_frame": 2754,
+      "end_frame_inclusive": 2834,
+      "fps": 25,
+      "video": "clips/WDA_ScottPeters0_000_2754_2834.mp4"
+    },
+    {
+      "id": "WDA_BettyMcCollum_000_405_485",
+      "speaker": "bettymccollum",
+      "start_frame": 405,
+      "end_frame_inclusive": 485,
+      "fps": 25,
+      "video": "clips/WDA_BettyMcCollum_000_405_485.mp4"
+    },
+    {
+      "id": "WDA_ZoeLofgren_000_3969_4049",
+      "speaker": "zoelofgren",
+      "start_frame": 3969,
+      "end_frame_inclusive": 4049,
+      "fps": 25,
+      "video": "clips/WDA_ZoeLofgren_000_3969_4049.mp4"
+    },
+    {
+      "id": "WDA_DavidCicilline_000_1134_1214",
+      "speaker": "davidcicilline",
+      "start_frame": 1134,
+      "end_frame_inclusive": 1214,
+      "fps": 25,
+      "video": "clips/WDA_DavidCicilline_000_1134_1214.mp4"
+    },
+    {
+      "id": "WRA_JoniErnst1_000_1053_1133",
+      "speaker": "joniernst",
+      "start_frame": 1053,
+      "end_frame_inclusive": 1133,
+      "fps": 25,
+      "video": "clips/WRA_JoniErnst1_000_1053_1133.mp4"
+    },
+    {
+      "id": "WRA_ShelleyMooreCapito0_000_3483_3563",
+      "speaker": "shelleymoorecapito",
+      "start_frame": 3483,
+      "end_frame_inclusive": 3563,
+      "fps": 25,
+      "video": "clips/WRA_ShelleyMooreCapito0_000_3483_3563.mp4"
+    },
+    {
+      "id": "WRA_JebHensarling0_000_972_1052",
+      "speaker": "jebhensarling",
+      "start_frame": 972,
+      "end_frame_inclusive": 1052,
+      "fps": 25,
+      "video": "clips/WRA_JebHensarling0_000_972_1052.mp4"
+    },
+    {
+      "id": "WDA_PattyMurray0_000_0_80",
+      "speaker": "pattymurray",
+      "start_frame": 0,
+      "end_frame_inclusive": 80,
+      "fps": 25,
+      "video": "clips/WDA_PattyMurray0_000_0_80.mp4"
+    },
+    {
+      "id": "WDA_LucyMcBath_000_2835_2915",
+      "speaker": "lucymcbath",
+      "start_frame": 2835,
+      "end_frame_inclusive": 2915,
+      "fps": 25,
+      "video": "clips/WDA_LucyMcBath_000_2835_2915.mp4"
+    },
+    {
+      "id": "WDA_MikeDoyle_000_7857_7937",
+      "speaker": "mikedoyle",
+      "start_frame": 7857,
+      "end_frame_inclusive": 7937,
+      "fps": 25,
+      "video": "clips/WDA_MikeDoyle_000_7857_7937.mp4"
+    },
+    {
+      "id": "WRA_BobbySchilling_000_729_809",
+      "speaker": "bobbyschilling",
+      "start_frame": 729,
+      "end_frame_inclusive": 809,
+      "fps": 25,
+      "video": "clips/WRA_BobbySchilling_000_729_809.mp4"
+    },
+    {
+      "id": "WDA_ChrisVanHollen0_000_2997_3077",
+      "speaker": "chrisvanhollen",
+      "start_frame": 2997,
+      "end_frame_inclusive": 3077,
+      "fps": 25,
+      "video": "clips/WDA_ChrisVanHollen0_000_2997_3077.mp4"
+    },
+    {
+      "id": "WRA_KristiNoem2_001_1539_1619",
+      "speaker": "kristinoem",
+      "start_frame": 1539,
+      "end_frame_inclusive": 1619,
+      "fps": 25,
+      "video": "clips/WRA_KristiNoem2_001_1539_1619.mp4"
+    },
+    {
+      "id": "WDA_DianneFeinstein_000_3483_3563",
+      "speaker": "diannefeinstein",
+      "start_frame": 3483,
+      "end_frame_inclusive": 3563,
+      "fps": 25,
+      "video": "clips/WDA_DianneFeinstein_000_3483_3563.mp4"
+    },
+    {
+      "id": "WDA_JackReed1_000_162_242",
+      "speaker": "jackreed",
+      "start_frame": 162,
+      "end_frame_inclusive": 242,
+      "fps": 25,
+      "video": "clips/WDA_JackReed1_000_162_242.mp4"
+    },
+    {
+      "id": "WDA_AndyKim_000_5265_5345",
+      "speaker": "andykim",
+      "start_frame": 5265,
+      "end_frame_inclusive": 5345,
+      "fps": 25,
+      "video": "clips/WDA_AndyKim_000_5265_5345.mp4"
+    },
+    {
+      "id": "WDA_MichaelBennet_000_648_728",
+      "speaker": "michaelbennet",
+      "start_frame": 648,
+      "end_frame_inclusive": 728,
+      "fps": 25,
+      "video": "clips/WDA_MichaelBennet_000_648_728.mp4"
+    },
+    {
+      "id": "WRA_JohnHoeven_000_1053_1133",
+      "speaker": "johnhoeven",
+      "start_frame": 1053,
+      "end_frame_inclusive": 1133,
+      "fps": 25,
+      "video": "clips/WRA_JohnHoeven_000_1053_1133.mp4"
+    },
+    {
+      "id": "WDA_TedLieu_000_2511_2591",
+      "speaker": "tedlieu",
+      "start_frame": 2511,
+      "end_frame_inclusive": 2591,
+      "fps": 25,
+      "video": "clips/WDA_TedLieu_000_2511_2591.mp4"
+    },
+    {
+      "id": "WDA_EricSwalwell_000_2430_2510",
+      "speaker": "ericswalwell",
+      "start_frame": 2430,
+      "end_frame_inclusive": 2510,
+      "fps": 25,
+      "video": "clips/WDA_EricSwalwell_000_2430_2510.mp4"
+    },
+    {
+      "id": "WDA_DonaldMcEachin_000_3645_3725",
+      "speaker": "donaldmceachin",
+      "start_frame": 3645,
+      "end_frame_inclusive": 3725,
+      "fps": 25,
+      "video": "clips/WDA_DonaldMcEachin_000_3645_3725.mp4"
+    },
+    {
+      "id": "WDA_JeffMerkley1_000_486_566",
+      "speaker": "jeffmerkley",
+      "start_frame": 486,
+      "end_frame_inclusive": 566,
+      "fps": 25,
+      "video": "clips/WDA_JeffMerkley1_000_486_566.mp4"
+    },
+    {
+      "id": "WDA_HenryWaxman_000_81_161",
+      "speaker": "henrywaxman",
+      "start_frame": 81,
+      "end_frame_inclusive": 161,
+      "fps": 25,
+      "video": "clips/WDA_HenryWaxman_000_81_161.mp4"
+    },
+    {
+      "id": "WDA_BenRayLujn_000_5994_6074",
+      "speaker": "benraylujn",
+      "start_frame": 5994,
+      "end_frame_inclusive": 6074,
+      "fps": 25,
+      "video": "clips/WDA_BenRayLujn_000_5994_6074.mp4"
+    },
+    {
+      "id": "WDA_BobCasey0_000_3969_4049",
+      "speaker": "bobcasey",
+      "start_frame": 3969,
+      "end_frame_inclusive": 4049,
+      "fps": 25,
+      "video": "clips/WDA_BobCasey0_000_3969_4049.mp4"
+    },
+    {
+      "id": "WRA_GeoffDavis_000_81_161",
+      "speaker": "geoffdavis",
+      "start_frame": 81,
+      "end_frame_inclusive": 161,
+      "fps": 25,
+      "video": "clips/WRA_GeoffDavis_000_81_161.mp4"
+    },
+    {
+      "id": "WDA_RichardNeal0_000_4212_4292",
+      "speaker": "richardneal",
+      "start_frame": 4212,
+      "end_frame_inclusive": 4292,
+      "fps": 25,
+      "video": "clips/WDA_RichardNeal0_000_4212_4292.mp4"
+    },
+    {
+      "id": "WDA_ElijahCummings_000_3888_3968",
+      "speaker": "elijahcummings",
+      "start_frame": 3888,
+      "end_frame_inclusive": 3968,
+      "fps": 25,
+      "video": "clips/WDA_ElijahCummings_000_3888_3968.mp4"
+    },
+    {
+      "id": "WRA_ReneeEllmers_000_324_404",
+      "speaker": "reneeellmers",
+      "start_frame": 324,
+      "end_frame_inclusive": 404,
+      "fps": 25,
+      "video": "clips/WRA_ReneeEllmers_000_324_404.mp4"
+    },
+    {
+      "id": "WDA_EdMarkey0_000_3645_3725",
+      "speaker": "edmarkey",
+      "start_frame": 3645,
+      "end_frame_inclusive": 3725,
+      "fps": 25,
+      "video": "clips/WDA_EdMarkey0_000_3645_3725.mp4"
+    },
+    {
+      "id": "WDA_DebbieStabenow0_000_4455_4535",
+      "speaker": "debbiestabenow",
+      "start_frame": 4455,
+      "end_frame_inclusive": 4535,
+      "fps": 25,
+      "video": "clips/WDA_DebbieStabenow0_000_4455_4535.mp4"
+    },
+    {
+      "id": "WDA_JackyRosen1_000_8262_8342",
+      "speaker": "jackyrosen",
+      "start_frame": 8262,
+      "end_frame_inclusive": 8342,
+      "fps": 25,
+      "video": "clips/WDA_JackyRosen1_000_8262_8342.mp4"
+    },
+    {
+      "id": "WDA_JohnSarbanes0_000_5670_5750",
+      "speaker": "johnsarbanes",
+      "start_frame": 5670,
+      "end_frame_inclusive": 5750,
+      "fps": 25,
+      "video": "clips/WDA_JohnSarbanes0_000_5670_5750.mp4"
+    },
+    {
+      "id": "WDA_AdamSchiff_000_6237_6317",
+      "speaker": "adamschiff",
+      "start_frame": 6237,
+      "end_frame_inclusive": 6317,
+      "fps": 25,
+      "video": "clips/WDA_AdamSchiff_000_6237_6317.mp4"
+    },
+    {
+      "id": "WDA_TerriSewell_000_324_404",
+      "speaker": "terrisewell",
+      "start_frame": 324,
+      "end_frame_inclusive": 404,
+      "fps": 25,
+      "video": "clips/WDA_TerriSewell_000_324_404.mp4"
+    },
+    {
+      "id": "WDA_JamesClyburn1_000_5508_5588",
+      "speaker": "jamesclyburn",
+      "start_frame": 5508,
+      "end_frame_inclusive": 5588,
+      "fps": 25,
+      "video": "clips/WDA_JamesClyburn1_000_5508_5588.mp4"
+    },
+    {
+      "id": "WDA_StephanieMurphy_000_3807_3887",
+      "speaker": "stephaniemurphy",
+      "start_frame": 3807,
+      "end_frame_inclusive": 3887,
+      "fps": 25,
+      "video": "clips/WDA_StephanieMurphy_000_3807_3887.mp4"
+    },
+    {
+      "id": "WDA_RichardBlumenthal_000_4455_4535",
+      "speaker": "richardblumenthal",
+      "start_frame": 4455,
+      "end_frame_inclusive": 4535,
+      "fps": 25,
+      "video": "clips/WDA_RichardBlumenthal_000_4455_4535.mp4"
+    },
+    {
+      "id": "WDA_JerryNadler_000_2430_2510",
+      "speaker": "jerrynadler",
+      "start_frame": 2430,
+      "end_frame_inclusive": 2510,
+      "fps": 25,
+      "video": "clips/WDA_JerryNadler_000_2430_2510.mp4"
+    },
+    {
+      "id": "WRA_KayBaileyHutchison_000_6075_6155",
+      "speaker": "kaybaileyhutchison",
+      "start_frame": 6075,
+      "end_frame_inclusive": 6155,
+      "fps": 25,
+      "video": "clips/WRA_KayBaileyHutchison_000_6075_6155.mp4"
+    },
+    {
+      "id": "WDA_BarbaraLee0_000_5994_6074",
+      "speaker": "barbaralee",
+      "start_frame": 5994,
+      "end_frame_inclusive": 6074,
+      "fps": 25,
+      "video": "clips/WDA_BarbaraLee0_000_5994_6074.mp4"
+    },
+    {
+      "id": "WDA_KatieHill_000_3159_3239",
+      "speaker": "katiehill",
+      "start_frame": 3159,
+      "end_frame_inclusive": 3239,
+      "fps": 25,
+      "video": "clips/WDA_KatieHill_000_3159_3239.mp4"
+    },
+    {
+      "id": "WDA_KarenBass_000_2511_2591",
+      "speaker": "karenbass",
+      "start_frame": 2511,
+      "end_frame_inclusive": 2591,
+      "fps": 25,
+      "video": "clips/WDA_KarenBass_000_2511_2591.mp4"
+    },
+    {
+      "id": "WDA_RonWyden0_000_4374_4454",
+      "speaker": "ronwyden",
+      "start_frame": 4374,
+      "end_frame_inclusive": 4454,
+      "fps": 25,
+      "video": "clips/WDA_RonWyden0_000_4374_4454.mp4"
+    },
+    {
+      "id": "WDA_StenyHoyer_000_1944_2024",
+      "speaker": "stenyhoyer",
+      "start_frame": 1944,
+      "end_frame_inclusive": 2024,
+      "fps": 25,
+      "video": "clips/WDA_StenyHoyer_000_1944_2024.mp4"
+    },
+    {
+      "id": "WDA_ChrisCoons1_000_3078_3158",
+      "speaker": "chriscoons",
+      "start_frame": 3078,
+      "end_frame_inclusive": 3158,
+      "fps": 25,
+      "video": "clips/WDA_ChrisCoons1_000_3078_3158.mp4"
+    },
+    {
+      "id": "WDA_JanSchakowsky1_000_3402_3482",
+      "speaker": "janschakowsky",
+      "start_frame": 3402,
+      "end_frame_inclusive": 3482,
+      "fps": 25,
+      "video": "clips/WDA_JanSchakowsky1_000_3402_3482.mp4"
+    },
+    {
+      "id": "WRA_VickyHartzler_000_3159_3239",
+      "speaker": "vickyhartzler",
+      "start_frame": 3159,
+      "end_frame_inclusive": 3239,
+      "fps": 25,
+      "video": "clips/WRA_VickyHartzler_000_3159_3239.mp4"
+    },
+    {
+      "id": "WDA_BillPascrell_000_3159_3239",
+      "speaker": "billpascrell",
+      "start_frame": 3159,
+      "end_frame_inclusive": 3239,
+      "fps": 25,
+      "video": "clips/WDA_BillPascrell_000_3159_3239.mp4"
+    }
+  ],
+  "selection_note": "One clip lacked a detectable face. Candidate clips of the same speaker also failed, so it was replaced by the next eligible distinct speaker from the seeded test list."
+}

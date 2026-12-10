@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ditto 实时 Avatar</title>
+<style>
+  body{font:16px system-ui,-apple-system,sans-serif;background:#10131a;color:#edf0f7;max-width:820px;margin:40px auto;padding:0 20px}
+  h1{font-size:26px} .card{background:#1a1f29;padding:20px;border-radius:14px;margin:16px 0}
+  button,input{font:inherit} button{padding:10px 16px;border:0;border-radius:8px;background:#6b8afd;color:white;cursor:pointer;margin-right:8px}
+  button:disabled{opacity:.45;cursor:default} #view{width:min(100%,640px);background:#080a0e;border-radius:10px;min-height:120px;object-fit:contain}
+  #status{color:#b8c4df;margin:12px 0}.hint{color:#a6adbb;font-size:14px;line-height:1.6}
+</style>
+<h1>Ditto 实时 Avatar</h1>
+<div class="card">
+  <label>上传一张正脸照片： <input id="image" type="file" accept="image/png,image/jpeg,image/webp"></label>
+  <div class="hint">照片只用于当前 GPU 推理会话。建议光线均匀、脸部清晰；首帧需要几秒预热。</div>
+</div>
+<div class="card">
+  <button id="start" disabled>开始实时说话</button><button id="stop" disabled>停止</button>
+  <div class="hint" style="margin:12px 0">
+    <label><input id="monitor" type="checkbox" checked> 播放与 Avatar 对齐的麦克风声音</label>
+    <label style="margin-left:12px">音量 <input id="volume" type="range" min="0" max="100" value="35"></label>
+    <label style="margin-left:12px">同步微调（正值让声音更晚） <input id="syncOffset" type="range" min="-150" max="150" value="0"> <span id="syncOffsetValue">0 ms</span></label>
+  </div>
+  <div id="status">先上传照片。</div><img id="view" alt="生成中的 Avatar 会显示在这里">
+</div>
+<div class="hint">通过 SSH 隧道访问 localhost 时，浏览器麦克风权限可用。音频按原速播放并延迟到当前视频帧对应的时间；视频仍按收到的速度显示。用扬声器测试时建议先调低音量。</div>
+<script>
+const imageInput=document.querySelector('#image'), startBtn=document.querySelector('#start'), stopBtn=document.querySelector('#stop');
+const statusEl=document.querySelector('#status'), view=document.querySelector('#view');
+const monitorToggle=document.querySelector('#monitor'), volumeSlider=document.querySelector('#volume'), syncOffset=document.querySelector('#syncOffset'), syncOffsetValue=document.querySelector('#syncOffsetValue');
+let imageId=null, ws=null, audio=null, source=null, captureNode=null, monitorGain=null, mic=null, frameUrl=null, streaming=false, audioSamplesSent=0, fallbackVideoFrame=0, frameHandling=Promise.resolve(), latestLagMs=500;
+function updateMonitor(){if(monitorGain)monitorGain.gain.setTargetAtTime(monitorToggle.checked?Number(volumeSlider.value)/100:0,audio.currentTime,.015)}
+monitorToggle.onchange=updateMonitor;volumeSlider.oninput=updateMonitor;
+syncOffset.oninput=()=>{syncOffsetValue.textContent=`${Number(syncOffset.value)>0?'+':''}${syncOffset.value} ms`;if(captureNode)captureNode.port.postMessage({type:'delay',samples:Math.max(0,Math.round((latestLagMs+Number(syncOffset.value))*16))})};
+imageInput.onchange=async()=>{
+  if(!imageInput.files.length)return;
+  statusEl.textContent='正在上传照片…'; startBtn.disabled=true;
+  const fd=new FormData();fd.append('file',imageInput.files[0]);
+  try{const r=await fetch('/upload',{method:'POST',body:fd});const j=await r.json();if(!r.ok)throw Error(j.detail||j.error);imageId=j.id;statusEl.textContent='照片已就绪。点击“开始实时说话”并允许麦克风。';startBtn.disabled=false}
+  catch(e){statusEl.textContent='上传失败：'+e.message}
+};
+startBtn.onclick=async()=>{
+  startBtn.disabled=true;stopBtn.disabled=false;view.removeAttribute('src');
+  try{
+    audioSamplesSent=0;fallbackVideoFrame=0;latestLagMs=500;frameHandling=Promise.resolve();audio=new AudioContext({sampleRate:16000});await audio.resume();
+    const workletCode=`class DittoCapture extends AudioWorkletProcessor {
+      constructor(){super();this.chunk=new Float32Array(320);this.offset=0;this.ring=new Float32Array(sampleRate+2048);this.cursor=0;this.samplesSeen=0;this.delaySamples=Math.round(sampleRate*.5);this.targetDelaySamples=this.delaySamples;this.port.onmessage=e=>{if(e.data.type==='delay')this.targetDelaySamples=Math.max(0,Math.min(sampleRate,e.data.samples))}}
+      process(inputs,outputs){
+        const input=inputs[0]&&inputs[0][0],output=outputs[0]&&outputs[0][0];
+        if(output) for(let i=0;i<output.length;i++){
+          const sample=input&&i<input.length?input[i]:0;
+          this.ring[this.cursor]=sample;
+          const read=(this.cursor-this.delaySamples+this.ring.length)%this.ring.length;
+          output[i]=this.ring[read];
+          this.cursor=(this.cursor+1)%this.ring.length;
+          this.samplesSeen++;
+          if(input&&i<input.length){this.chunk[this.offset++]=sample;
+            if(this.offset===this.chunk.length){const ready=this.chunk;this.chunk=new Float32Array(320);this.offset=0;this.port.postMessage(ready,[ready.buffer])}
+          }
+        }
+        const diff=this.targetDelaySamples-this.delaySamples;
+        if(this.samplesSeen<this.delaySamples)this.delaySamples=this.targetDelaySamples;
+        else this.delaySamples+=Math.sign(diff)*Math.min(Math.abs(diff),1);
+        return true
+      }
+    }
+    registerProcessor('ditto-capture',DittoCapture);`;
+    const moduleUrl=URL.createObjectURL(new Blob([workletCode],{type:'text/javascript'}));
+    try{await audio.audioWorklet.addModule(moduleUrl)}finally{URL.revokeObjectURL(moduleUrl)}
+    mic=await navigator.mediaDevices.getUserMedia({audio:{channelCount:1,echoCancellation:true,noiseSuppression:true},video:false});
+    source=audio.createMediaStreamSource(mic);captureNode=new AudioWorkletNode(audio,'ditto-capture',{numberOfInputs:1,numberOfOutputs:1,outputChannelCount:[1]});
+    captureNode.port.onmessage=e=>{if(ws&&ws.readyState===WebSocket.OPEN){ws.send(e.data.buffer);audioSamplesSent+=e.data.length}};
+    monitorGain=audio.createGain();monitorGain.gain.value=monitorToggle.checked?Number(volumeSlider.value)/100:0;
+    ws=new WebSocket(`${location.protocol==='https:'?'wss':'ws'}://${location.host}/live/${encodeURIComponent(imageId)}`);ws.binaryType='blob';
+    ws.onmessage=e=>{if(typeof e.data==='string'){const j=JSON.parse(e.data);statusEl.textContent=j.error?'错误：'+j.error:(j.status||'连接中…');if((j.status||'').startsWith('Ready')&&!streaming){streaming=true;source.connect(captureNode);captureNode.connect(monitorGain);monitorGain.connect(audio.destination)}}else{frameHandling=frameHandling.then(async()=>{const packet=await e.data.arrayBuffer(),bytes=new Uint8Array(packet),legacy=bytes[0]===255&&bytes[1]===216,frameIndex=legacy?fallbackVideoFrame++:new DataView(packet).getUint32(0,false),jpeg=new Blob([packet.slice(legacy?0:4)],{type:'image/jpeg'}),lag=Math.max(0,audioSamplesSent/16000-frameIndex/25);latestLagMs=lag*1000;if(captureNode)captureNode.port.postMessage({type:'delay',samples:Math.max(0,Math.round((latestLagMs+Number(syncOffset.value))*16))});if(streaming)statusEl.textContent=`实时中 · 音画延迟约 ${Math.round(latestLagMs)} ms`;const old=frameUrl;frameUrl=URL.createObjectURL(jpeg);view.src=frameUrl;if(old)URL.revokeObjectURL(old)})}};
+    ws.onclose=()=>{statusEl.textContent='连接已结束。';stopCapture()};
+    statusEl.textContent='正在连接 GPU…';
+  }catch(e){statusEl.textContent='启动失败：'+e.message;stopCapture();startBtn.disabled=false;stopBtn.disabled=true}
+};
+function stopCapture(){try{if(source)source.disconnect();if(captureNode){captureNode.port.onmessage=null;captureNode.disconnect()}if(monitorGain)monitorGain.disconnect();if(mic)mic.getTracks().forEach(t=>t.stop());if(audio)audio.close()}catch{} captureNode=source=monitorGain=audio=mic=null;streaming=false;startBtn.disabled=!imageId;stopBtn.disabled=true}
+stopBtn.onclick=()=>{if(ws&&ws.readyState===WebSocket.OPEN)ws.send('stop');if(ws)ws.close();ws=null;stopCapture()};
+</script>
+</html>

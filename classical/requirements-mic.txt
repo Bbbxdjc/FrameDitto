@@ -1,0 +1,4 @@
+-r requirements.txt
+sounddevice==0.5.3
+cffi==2.0.0
+pycparser==2.23

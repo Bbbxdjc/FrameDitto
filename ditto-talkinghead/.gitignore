@@ -1,0 +1,44 @@
+# Local environments and configuration
+/.conda-env
+/.conda-env.partial/
+.venv/
+.env
+.env.local
+
+# Python caches and build artifacts
+*__pycache__
+*.py[cod]
+*$py.class
+.pytest_cache/
+*build
+/dist/
+*.egg-info/
+
+# Model weights and TensorRT engines
+checkpoints
+*.pth
+*.pth.tar
+*.pt
+*.onnx
+*.engine
+*.trt
+
+# Generated data, logs, and temporary files
+prepare_data
+log/*
+tmp*
+*.mp4
+*.png
+*.jpg
+*.jpeg
+*.wav
+
+# Keep the bundled example inputs
+!/example/audio.wav
+!/example/image.png
+
+# Editor and OS files
+.idea
+.vscode
+.DS_Store
+*.swp

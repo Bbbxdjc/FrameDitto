@@ -1,0 +1,24 @@
+# Local environments, credentials, and caches
+.env
+.env.*
+!.env.example
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Model files and local output
+*.engine
+*.trt
+*.onnx
+*.pt
+*.pth
+*.safetensors
+*.log
+/checkpoints/
+/outputs/
+/tmp/
+
+# Optional course material
+/web/presentation/
+*.pptx
